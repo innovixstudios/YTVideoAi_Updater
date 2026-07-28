@@ -1,0 +1,67 @@
+{
+  "name": "framely-studio",
+  "version": "0.1.22",
+  "private": true,
+  "description": "Framely Studio — export/transcripción nativa de escritorio para Framely",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build:app": "npm --prefix app run build",
+    "build:win": "npm run build:app && electron-builder --win",
+    "build:mac": "npm run build:app && electron-builder --mac",
+    "publish:win": "npm run build:app && electron-builder --win --publish always",
+    "revoke-device": "node scripts/revoke-device.js",
+    "make-admin": "node scripts/make-admin.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.108.2",
+    "electron-updater": "^6.3.9",
+    "node-machine-id": "^1.1.12",
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.framely.studio",
+    "productName": "Framely Studio",
+    "icon": "build/icon.png",
+    "asar": true,
+    "directories": {
+      "app": "."
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!app/**"
+    ],
+    "extraResources": [
+      { "from": "app/.next/standalone", "to": "app-standalone" },
+      { "from": "app/.next/static", "to": "app-standalone/.next/static" },
+      { "from": "app/public", "to": "app-standalone/public" }
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Framely-Studio-Setup.exe",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "innovixstudios",
+      "repo": "YTVideoAi_Updater",
+      "private": false,
+      "releaseType": "release"
+    }
+  }
+}

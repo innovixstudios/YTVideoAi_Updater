@@ -1,0 +1,58 @@
+FRAMELY STUDIO — CÓMO PUBLICAR ACTUALIZACIONES
+================================================
+
+1) DESPUÉS DE HACER CAMBIOS EN EL CÓDIGO
+-----------------------------------------
+1. Abrí framely-studio/package.json
+2. Subí el número de "version" (ej: de "0.1.0" a "0.1.1")
+3. Abrí una terminal (PowerShell) en la carpeta framely-studio
+4. Poné tu token de GitHub (ver sección 2 si no lo tenés):
+
+   $env:GH_TOKEN="TU_TOKEN_AQUI"
+
+5. Publicá:
+
+   npm run publish:win
+
+6. Esperá a que termine (compila, sube el instalador y crea el release en GitHub
+   automáticamente — ya NO queda en borrador, publica directo).
+
+Con eso ya está. Todos los que tengan la app instalada la van a actualizar solos
+(chequea cada 4 horas, o al abrir la app).
+
+Link de descarga fijo (para mandarle a gente nueva):
+https://github.com/innovixstudios/YTVideoAi_Updater/releases/latest/download/Framely-Studio-Setup.exe
+
+
+2) SI EL TOKEN EXPIRÓ O LO PERDISTE
+-------------------------------------
+1. Andá a https://github.com/settings/tokens
+2. "Generate new token" → "Generate new token (classic)"
+3. Marcá el permiso "repo"
+4. Generar y copiar (solo se muestra una vez)
+5. Usalo como en el paso 4 de arriba
+
+Nunca compartas ese token por chat/mensaje — solo se usa en tu propia terminal.
+
+
+3) SI CAMBIÁS DE PC
+----------------------
+1. Instalá Node.js (nodejs.org) si el PC nuevo no lo tiene
+2. Copiá toda la carpeta "framely-studio" al PC nuevo (USB, disco externo, etc.)
+3. Abrí una terminal en esa carpeta y corré:
+
+   npm install
+
+4. Entrá a la subcarpeta "app" (framely-studio/app) y corré ahí también:
+
+   npm install
+
+5. Para probar que anda:
+
+   npm run dev
+
+6. Para publicar una actualización desde ese PC, seguí la sección 1 (necesitás
+   el token de GitHub — sección 2 si no lo tenés a mano).
+
+No hay licencia/serial que reconfigurar — el acceso a la app es con el mismo
+login de siempre, no depende de la PC desde la que publiques actualizaciones.

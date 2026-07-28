@@ -1,0 +1,20 @@
+/node_modules
+/dist
+/build
+*.log
+/admin-panel/config.php
+
+# App (Next.js) — deps, build output, local secrets
+/app/node_modules
+/app/.next
+/app/out
+/app/.env
+/app/.env.local
+/app/.env.*.local
+.env
+.env.local
+.env.*.local
+
+# Scratch/working files, never part of the shipped source
+/app/scratch
+

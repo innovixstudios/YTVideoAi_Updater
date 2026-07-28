@@ -1,0 +1,116 @@
+{
+  "window_title_pattern": "Veo Studio",
+  "textbox_names": [
+    "prompt",
+    "prompts",
+    "texto",
+    "text",
+    "description",
+    "descripción"
+  ],
+  "queue_button_names": [
+    "poner en cola",
+    "queue",
+    "add to queue",
+    "encolar",
+    "agregar a la cola"
+  ],
+  "play_button_names": [
+    "play",
+    "start",
+    "generar",
+    "generate",
+    "generar video",
+    "iniciar"
+  ],
+  "fallback_coords": {
+    "note": "Fracciones (0.0-1.0) relativas al tamaño de la ventana de Veo Studio, medidas contra VEO Studio v1.4.6 real (pestaña Text-to-Video). Los botones Queue/Start/Clear son widgets custom sin nombre accesible por UI Automation, así que SIEMPRE se usan estas coords fallback para ellos. El textbox sí se detecta por UIA (QTextEdit) y normalmente no necesita esto.",
+    "textbox": {
+      "x": 0.2527,
+      "y": 0.5387
+    },
+    "queue_button": {
+      "x": 0.2153,
+      "y": 0.86
+    },
+    "play_button": {
+      "x": 0.2873,
+      "y": 0.8613
+    },
+    "pasos_extra_post_queue": [
+      {
+        "nombre": "Added queue",
+        "x": 0.5513,
+        "y": 0.556
+      }
+    ]
+  },
+  "carpeta_salida": {
+    "note": "Fallback si no se encuentran por nombre/ID. sidebar_video_generation y browse_button son fracciones relativas a la ventana de Veo Studio. dialogo_campo_carpeta y dialogo_boton_confirmar son fracciones relativas al diálogo nativo 'Seleccionar carpeta' de Windows (una ventana aparte). Calibrar desde el wizard: 'Carpeta de salida'.",
+    "sidebar_video_generation": { "x": 0.03, "y": 0.32 },
+    "browse_button": { "x": 0.28, "y": 0.15 },
+    "dialogo_campo_carpeta": { "x": 0.5, "y": 0.9 },
+    "dialogo_boton_confirmar": { "x": 0.72, "y": 0.95 }
+  },
+  "timeouts": {
+    "window_find_seconds": 15,
+    "control_find_seconds": 3
+  },
+  "modes": {
+    "image": {
+      "note": "Sidebar > Image Generation > pestaña Text to Image (activa por defecto). Prompts de imagen.",
+      "navegacion": [
+        {
+          "name_contains": "image generation",
+          "requerido": true
+        },
+        {
+          "name_contains": "text to image",
+          "requerido": false
+        }
+      ],
+      "fallback_coords": {
+        "textbox": {
+          "x": 0.2547,
+          "y": 0.55
+        },
+        "queue_button": {
+          "x": 0.2247,
+          "y": 0.8687
+        },
+        "play_button": {
+          "x": 0.286,
+          "y": 0.8687
+        }
+      }
+    },
+    "character": {
+      "note": "Sidebar > Video Generation > pestaña Characters (fila de pestañas de arriba, no el botón Characters del panel izquierdo). Prompts de video para modo drama.",
+      "navegacion": [
+        {
+          "name_contains": "video generation",
+          "requerido": true
+        },
+        {
+          "name_contains": "characters",
+          "autoid_contains": "pt-header",
+          "requerido": true
+        }
+      ],
+      "fallback_coords": {
+        "textbox": {
+          "x": 0.2547,
+          "y": 0.5733
+        },
+        "queue_button": {
+          "x": 0.218,
+          "y": 0.8607
+        },
+        "play_button": {
+          "x": 0.2807,
+          "y": 0.8607
+        }
+      }
+    }
+  }
+}

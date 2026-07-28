@@ -1,0 +1,25 @@
+import { NextResponse } from 'next/server'
+import { readProject, writeProject } from '@/lib/storage'
+import { requireUser, hasFeature } from '@/lib/supabase/api-auth'
+import { exportTrailer } from '@/lib/trailer'
+
+export async function POST(req: Request) {
+  const { user, error } = await requireUser()
+  if (error) return error
+  if (!hasFeature(user, 'video_export')) {
+    return NextResponse.json({ error: 'Tu cuenta no tiene habilitada la exportación de video' }, { status: 403 })
+  }
+  try {
+    const { proyectoId } = await req.json()
+    const project = readProject(user.id, proyectoId)
+    if (!project) return NextResponse.json({ error: 'Project not found' }, { status: 404 })
+
+    const nombreArchivo = await exportTrailer(user.id, project)
+    project.trailer = { ...project.trailer, exportado: true, nombreArchivo }
+    writeProject(user.id, project)
+
+    return NextResponse.json({ nombreArchivo })
+  } catch (e) {
+    return NextResponse.json({ error: String(e) }, { status: 500 })
+  }
+}

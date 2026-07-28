@@ -1,0 +1,43 @@
+name: Build macOS (.dmg)
+
+# Manual only — this builds an UNSIGNED .dmg (no Apple Developer cert configured) and just
+# uploads it as a workflow artifact. It does NOT publish a GitHub Release; that's a separate,
+# deliberate step (see publish:win for how the Windows side does it) so a build here never
+# surprises anyone by going public.
+on:
+  workflow_dispatch:
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install root deps
+        run: npm ci
+
+      - name: Install app deps
+        run: npm ci
+        working-directory: app
+
+      - name: Build (Next.js + electron-builder --mac)
+        run: npm run build:mac
+        env:
+          # Explicitly opt out of code signing — without an Apple Developer certificate,
+          # electron-builder would otherwise fail trying to sign the app. The resulting .dmg
+          # opens fine locally but macOS Gatekeeper will warn on first launch (unsigned app);
+          # right-click → Open bypasses that. Proper signing needs a paid Apple Developer
+          # account + cert secrets added here later.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Upload .dmg artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: framely-studio-mac
+          path: dist/*.dmg
+          retention-days: 14

@@ -1,0 +1,20 @@
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "config.example.php">
+  Require all denied
+</Files>
+
+# Older Apache (2.2) fallback for hosts that don't support mod_authz_core's Require syntax.
+<IfModule !mod_authz_core.c>
+  <Files "config.php">
+    Order allow,deny
+    Deny from all
+  </Files>
+  <Files "config.example.php">
+    Order allow,deny
+    Deny from all
+  </Files>
+</IfModule>
+
+php_flag display_errors off
